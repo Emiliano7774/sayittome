@@ -20,6 +20,41 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## PASS absoluto de velocidad
+
+Se decide solo por latencia en flujos equivalentes de SYTM y Facebook o Messenger.
+Medir el mismo inicio y fin visible para el usuario, con el mismo navegador o
+dispositivo, red, estado de sesión y caché. Separar las corridas en frío de las
+revisitas. Comparar p50 y p95 contra cada equivalente medido: SYTM tiene que
+igualar o mejorar ambos. Un flujo pendiente de medición no cuenta como aprobado.
+Las funciones sin equivalente quedan fuera del PASS.
+
+| Flujo | Referencia | Inicio → fin |
+| --- | --- | --- |
+| Abrir el formulario público de inicio de sesión | Facebook web | Inicio de navegación → campos de usuario y contraseña visibles y editables |
+| Abrir una conversación existente | Messenger, misma plataforma | Pulsar conversación → mensajes del hilo correcto visibles |
+| Abrir una historia de imagen | Facebook, misma plataforma | Pulsar historia → imagen de la historia correcta visible |
+| Abrir un perfil existente | Facebook, misma plataforma | Pulsar enlace al perfil → nombre y foto del perfil correcto visibles |
+
+El primer benchmark automatizado mide únicamente la fila de inicio de sesión
+web en frío. No mide autenticación ni reemplaza la comparación en Android.
+Para repetirlo, instalar las dependencias y tener Chrome disponible:
+
+```bash
+npm run bench:login-speed
+npm run test:bench-login-speed
+```
+
+El benchmark alterna el orden de SYTM y Facebook en 30 pares, con un contexto
+sin sesión ni caché de aplicación previa para cada muestra. El JSON local
+`artifacts/login-speed.json` conserva todas las muestras y sus fallas; los
+percentiles usan rango más cercano (`ceil(p × n)`). `MET` se refiere solo a
+este flujo y entorno; `NOT_MET` indica que no igualó ambos percentiles, y
+`UNMEASURED` indica que faltaron muestras válidas. `--sytm-base` permite probar
+un candidato; los tiempos de un servidor local son diagnósticos, no equivalen
+a los de una publicación. Las comparaciones con sesión requieren cuentas y
+contenido de prueba equivalentes.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

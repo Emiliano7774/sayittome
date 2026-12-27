@@ -8,6 +8,8 @@
     "postbuild": "node scripts/prune-next-dev-artifacts.mjs",
     "postinstall": "node scripts/install-next-ssr-bin.mjs",
     "build:trace": "node scripts/build-with-nav-trace.mjs",
+    "bench:login-speed": "node scripts/bench-login-speed.mjs",
+    "test:bench-login-speed": "node --test scripts/bench-login-speed.test.mjs",
     "bench:baseline": "node scripts/nav-bench-baseline.mjs --base http://localhost:3002 --warm 5",
     "bench:after": "node scripts/nav-bench-baseline.mjs --base http://localhost:3002 --warm 5 --out scripts/nav-bench-results-after.json",
     "bench:chats-defer-before": "node scripts/nav-bench-baseline.mjs --base http://localhost:3002 --only tab→chats-B --defer-inbox 0 --warm 5 --out scripts/nav-bench-chats-defer-before.json",
