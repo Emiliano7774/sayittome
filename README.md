@@ -29,10 +29,13 @@ revisitas. Comparar p50 y p95 contra cada equivalente medido: SYTM tiene que
 igualar o mejorar ambos. Un flujo pendiente de medición no cuenta como aprobado.
 Las funciones sin equivalente quedan fuera del PASS.
 
+Primera ronda, sin dar por cerrado el inventario de flujos comparables:
+
 | Flujo | Referencia | Inicio → fin |
 | --- | --- | --- |
 | Abrir el formulario público de inicio de sesión | Facebook web | Inicio de navegación → campos de usuario y contraseña visibles y editables |
 | Abrir una conversación existente | Messenger, misma plataforma | Pulsar conversación → mensajes del hilo correcto visibles |
+| Enviar un mensaje de texto | Messenger, misma plataforma | Pulsar enviar → mismo mensaje visible en la sesión del destinatario |
 | Abrir una historia de imagen | Facebook, misma plataforma | Pulsar historia → imagen de la historia correcta visible |
 | Abrir un perfil existente | Facebook, misma plataforma | Pulsar enlace al perfil → nombre y foto del perfil correcto visibles |
 
